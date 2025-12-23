@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rocm-trading"
+version = "0.1.0"
+description = "High-performance trading engine on AMD GPUs using ROCm/HIP"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Dr. Supreeth Mysore", email = "supreeth.mysore@quantresearch.io"}]
+requires-python = ">=3.9"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+keywords = ["rocm", "amd", "gpu", "trading", "hft", "signal-generation"]
+
+dependencies = [
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+]
+
+[project.optional-dependencies]
+rocm = [
+    "torch>=2.0.0",  # PyTorch ROCm build
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "mypy>=1.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/drmysore/amd-rocm-trading-engine"
+Repository = "https://github.com/drmysore/amd-rocm-trading-engine"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["rocm_trading*"]
+
+[tool.black]
+line-length = 88
+target-version = ["py39", "py310", "py311"]
